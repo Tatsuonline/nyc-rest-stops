@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>NYC rest stops</title>
+<meta name="description" content="A map and list of public restrooms and public seating in New York City. Set your spot by tapping the map or searching a station, park, neighborhood or cross street, then see the nearest restrooms, benches and plazas, with filters for likely open, wheelchair access, changing table and backrest. Blue header, street map with blue and orange dots. A bathroom finder and bench finder.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0b3fae">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/192.png"><link rel="apple-touch-icon" href="icons/180.png">
+<link rel="stylesheet" href="leaflet.css">
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header>
+  <div class="top"><h1>NYC rest stops</h1></div>
+  <div class="find">
+    <input id="q" type="search" autocomplete="off" placeholder="Station, park or Broadway & W 72 St" aria-label="Search for your starting point" aria-controls="hits">
+    <button id="gps" hidden>Use my location</button>
+    <div id="hits" hidden></div>
+  </div>
+  <div class="seg" role="group" aria-label="What to show">
+    <button data-kind="b">Both</button><button data-kind="r">Restrooms</button><button data-kind="s">Seating</button>
+  </div>
+</header>
+<main>
+  <div id="map" aria-label="Map of restrooms and seating"></div>
+  <section id="panel">
+    <p id="from"></p>
+    <div id="chips"></div>
+    <p id="msg" role="status">Loading restrooms and seating…</p>
+    <div id="picked"></div>
+    <div id="lists"></div>
+    <footer>
+      <p><b>On the map.</b> Blue dots are restrooms, hollow when closed by their listed hours. Orange dots are seating. Black squares are subway stations.</p>
+      <p><b>Before you rely on it.</b> This is a snapshot of city data<span id="date"></span>. Open or closed is worked out from the listed hours, so holidays, cleaning and repairs won't show. Distances are straight lines; walking times are estimates.</p>
+      <p><b>Not included.</b> Most benches inside parks, most subway station restrooms, and restrooms in shops, cafes and hotels.</p>
+      <p>Sources: NYC Open Data (Public Restrooms, Seating Locations, Privately Owned Public Spaces, Centerline, Parks Properties) and MTA subway stations from data.ny.gov. Not an official city or MTA app.</p>
+      <p id="off"></p>
+    </footer>
+  </section>
+</main>
+<script src="leaflet.js"></script>
+<script src="app.js"></script>
+</body></html>

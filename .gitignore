@@ -1,0 +1,6 @@
+raw/
+.venv/
+node_modules/
+*.png
+!site/icons/*.png
+__pycache__/
